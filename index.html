@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification | E-Sign</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Gradients */
+        .aura {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 20s infinite alternate;
+        }
+
+        .aura-1 {
+            background: radial-gradient(circle, var(--primary), transparent);
+            top: -100px;
+            left: -100px;
+        }
+
+        .aura-2 {
+            background: radial-gradient(circle, var(--secondary), transparent);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -10s;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 100px) scale(1.2); }
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .icon-container {
+            width: 100px;
+            height: 100px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+        }
+
+        .mail-icon {
+            font-size: 40px;
+            color: var(--primary);
+            transition: all 0.5s ease;
+        }
+
+        .check-icon {
+            position: absolute;
+            font-size: 40px;
+            color: var(--success);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -10px var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px var(--primary);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        /* Success State */
+        .verified h1 {
+            color: var(--success);
+        }
+
+        .verified .mail-icon {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .verified .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .verified .icon-container {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .verified .btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            pointer-events: none;
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            opacity: 0;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .footer-note a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+
+    <div class="card" id="mainCard">
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            E-Sign
+        </div>
+
+        <div class="icon-container">
+            <div class="mail-icon">✉️</div>
+            <div class="check-icon">✓</div>
+        </div>
+
+        <div id="content">
+            <h1>Verify your email</h1>
+            <p>Welcome to E-Sign! Please click the button below to complete your registration and start signing documents securely.</p>
+            <button class="btn" id="verifyBtn" onclick="verifyEmail()">Verify Now</button>
+        </div>
+
+        <div class="footer-note">
+            Didn't sign up? <a href="#">Contact Support</a>
+        </div>
+    </div>
+
+    <script>
+        function verifyEmail() {
+            const card = document.getElementById('mainCard');
+            const btn = document.getElementById('verifyBtn');
+            const content = document.getElementById('content');
+            
+            // Add loading state to button
+            btn.innerHTML = 'Verifying...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                // Change to Success State
+                card.classList.add('verified');
+                content.innerHTML = `
+                    <h1>Email Verified!</h1>
+                    <p style="color: #10b981; font-weight: 500;">Your account has been successfully activated.</p>
+                    <p>You can now close this window and log in to the E-Sign app on your device.</p>
+                    <button class="btn" onclick="openApp()">Open E-Sign App</button>
+                `;
+                
+                // Trigger Confetti
+                for(let i = 0; i < 50; i++) {
+                    createConfetti();
+                }
+            }, 1500);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = ['#6366f1', '#ec4899', '#10b981', '#f59e0b'][Math.floor(Math.random() * 4)];
+            confetti.style.width = Math.random() * 8 + 5 + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        function openApp() {
+            // This would normally be a deep link like esign://login
+            window.location.href = "esign://verify";
+            
+            // Fallback message if app doesn't open
+            setTimeout(() => {
+                alert("If the app didn't open, please open it manually from your home screen.");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
